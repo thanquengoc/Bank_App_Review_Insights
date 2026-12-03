@@ -2,140 +2,155 @@
 
 > Turn thousands of Google Play reviews of Vietnamese banking apps into clear, actionable insights using AI.
 
-![status](https://img.shields.io/badge/status-in%20progress-orange)
 ![python](https://img.shields.io/badge/Python-crawler-blue)
 ![gemini](https://img.shields.io/badge/Gemini-AI%20labeling-purple)
 ![apps script](https://img.shields.io/badge/Google%20Apps%20Script-web%20app-green)
+![status](https://img.shields.io/badge/status-complete-brightgreen)
 
----
+A data driven analysis of Google Play Store reviews for five leading Vietnamese banking apps, powered by Google's Gemini AI.
 
-## 1. Business problem
+## Overview
 
-Banking apps get many reviews every day. Product teams do not have time to read them all.
-They need to know:
+This project investigates a question every product team should ask: what do real users actually think about our app, and where should we focus to improve it?
 
-* What do users complain about most? (login/OTP, transfer errors, eKYC, UI, customer service…)
-* Which app has fewer problems than its competitors?
-* Did a new app version make things better or worse?
+The pipeline collects 2,000 real user reviews from the Google Play Store, uses Google Gemini to automatically classify each review by issue category and sentiment, and presents the results in an interactive web dashboard designed for quick, decision ready analysis.
 
-## 2. Solution
+Product teams receive far more reviews than they have time to read. This project is built to answer the questions that matter most to them:
 
-<!-- TODO: replace with a real architecture image in docs/images/ when ready -->
+* What do users complain about most, and how does that differ by bank?
+* Which app delivers a noticeably better or worse experience than its competitors?
+* Where should the product team focus first to reduce negative sentiment?
 
-```mermaid
-flowchart LR
-    A[Google Play reviews] -->|Python crawler| B[(Google Sheets)]
-    B -->|new reviews| C[Gemini AI<br/>label issue + sentiment]
-    C --> B
-    B --> D[Web dashboard<br/>Apps Script]
-    D --> E[Insight report<br/>for product team]
-```
+Apps analyzed:
 
-1. **Crawl** reviews of several banking apps from Google Play (Python).
-2. **Store** them in Google Sheets. Each review has a unique `reviewId`, so it is never processed twice.
-3. **Label** each review with Gemini: issue type, sentiment, short summary.
-4. **Show** results on a web dashboard: compare apps, track issues over time and by app version.
-5. **Report** key insights and feature requests (as user stories) for the product team.
+* MBBank
+* VCB Digibank
+* Techcombank Mobile
+* TPBank Mobile
+* VPBank NEO
 
-## 3. Features
+## Features
 
-* [ ] Crawl reviews for multiple banking apps
-* [ ] AI issue labeling with a fixed label list
-* [ ] Competitor comparison dashboard
-* [ ] Issue trend by month and by app version
-* [ ] Feature requests to user stories
-* [ ] Export results to Excel
-* [ ] (Optional) Daily auto-update with a time-driven trigger
+* Automated crawler for 5 Vietnamese banking apps on Google Play
+* AI powered issue category and sentiment labeling with Gemini
+* Deduplication logic so the pipeline can be re run safely at any time
+* Bank comparison ranking table with best and worst performer highlighted
+* Filterable charts: sentiment distribution, top issues, review volume trend
+* Monthly review volume trend to spot shifts over time
 
-## 4. Tech stack
+## Live Demo
 
-| Part | Tool |
-|---|---|
-| Data collection | Python, `google-play-scraper`, pandas |
-| Storage | Google Sheets |
-| AI | Google Gemini API |
-| Web app & dashboard | Google Apps Script, HTML, Bootstrap, Google Charts |
-
-## 5. Data
-
-## Dataset
-
-- 2,000 reviews crawled from Google Play Store
-- 400 reviews each from 5 Vietnamese banking apps: MBBank, VCB Digibank, Techcombank Mobile, TPBank Mobile, VPBank NEO
-- Crawled: December 2026
-- Every review labeled by Google Gemini for issue category, sentiment, and a short summary
-
-| Item | Value |
-|---|---|
-| Apps | TBD (e.g. VCB Digibank, MB Bank, Techcombank, TPBank) |
-| Period | TBD |
-| Number of reviews | TBD |
-| Fields | reviewId, app, rating, content, date, appVersion, thumbsUp |
-
-**Privacy:** reviewer names and avatars are removed. Only a small anonymized sample is in `data/sample/`.
-
-## 6. Key insights
-
-## Key Insights
-
-1. **Rating gap across the same industry**: MBBank has the highest average rating (3.67/5), while TPBank Mobile has the lowest (2.22/5), a 1.45 point gap among apps serving the same market.
-2. **Performance is an industry wide pain point**: "Performance (freezing, lag, crash)" is a top 2 complaint for 4 out of 5 banking apps, not isolated to any single one.
-3. **VCB Digibank's standout issue**: Login/authentication problems and transaction errors are reported noticeably more by VCB Digibank users than by users of the other 4 apps, despite VCB being a major bank.
-
-## 7. Demo
-
-## Dashboard
+[View Live Dashboard](https://script.google.com/macros/s/AKfycbwVt9_1ggLCDGqgR25OOZwYRSiIo9PmLL8x4cjTQTjb_aav829Ajfflc4w9zSWBmbs/exec)
 
 ![Dashboard overview](docs/images/dashboard-overview.png)
 
-Live demo: https://script.google.com/macros/s/AKfycbwVt9_1ggLCDGqgR25OOZwYRSiIo9PmLL8x4cjTQTjb_aav829Ajfflc4w9zSWBmbs/exec
+## Key Insights
 
-## 8. How to run
+**1. A meaningful rating gap exists within the same market.**
+MBBank holds the highest average rating (3.67 / 5), while TPBank Mobile has the lowest (2.22 / 5), a gap of 1.45 points among apps serving the same customer base. This indicates a real difference in user experience quality rather than simple variation in brand perception.
 
-### 8.1 Crawl reviews
+**2. Performance issues are an industry wide weak point.**
+Excluding general praise, "Performance (freezing, lag, crash)" ranks as the first or second most reported issue for 4 of the 5 apps. This points to a shared engineering challenge across the sector rather than an isolated product decision at any single bank.
+
+**3. VCB Digibank shows a distinct pain point.**
+Unlike its competitors, VCB Digibank users report "Login / Authentication (OTP, biometrics, password)" as their top complaint, ahead of performance issues. For a major bank, this is a signal worth prioritizing, since login friction directly affects daily usability and customer trust.
+
+**4. Overall sentiment skews more negative than the average rating suggests.**
+Across all 2,000 reviews, negative sentiment outweighs positive sentiment, even though the blended average rating (2.88 / 5) reads as a moderate, "mixed" result. This demonstrates that star ratings alone can understate how strongly users feel about specific problems.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A[Google Play Reviews] --> B[Python Crawler]
+    B --> C[Google Sheets: Reviews_Raw]
+    C --> D[Apps Script + Gemini API]
+    D --> E[Google Sheets: Analysis]
+    E --> F[Web Dashboard]
+```
+
+1. A Python crawler collects reviews directly from the Google Play Store for each of the five banking apps.
+2. Raw reviews are imported into a Google Sheet.
+3. A Google Apps Script sends reviews to Gemini in batches, requesting a classification of issue category and sentiment, along with a short AI generated summary.
+4. Results are written back into an Analysis sheet, with deduplication logic so the script can be safely re run without reprocessing existing reviews.
+5. A web dashboard reads the Analysis sheet in real time and renders filterable charts and a bank comparison ranking table.
+
+## Dataset
+
+* 2,000 reviews total, 400 reviews per app
+* Source: Google Play Store, official app listings
+* Collected: December 2026
+* Each review is labeled with an issue category, a sentiment classification (positive, negative, or neutral), and a short AI generated summary
+* Reviewer names and avatars are not collected or stored; only the review text, rating, date, and app version are used
+* A small anonymized sample is included at `data/sample/sample_reviews.csv`. The full raw dataset is excluded from version control to keep the repository lightweight.
+
+## Tech Stack
+
+* Python (`google-play-scraper`) for data collection
+* Google Sheets as the data store
+* Google Apps Script for pipeline automation
+* Google Gemini API (`gemini-3.5-flash-lite`) for AI classification
+* Chart.js for dashboard visualization
+
+## How to Run
+
+### 1. Crawl reviews
 
 ```bash
 cd crawler
 pip install -r requirements.txt
-# TODO: add crawl command
+python crawl_reviews.py
 ```
 
-### 8.2 Set up the web app
+This saves the full dataset to `data/raw/reviews_raw.csv` and a small anonymized sample to `data/sample/sample_reviews.csv`.
 
-1. Create a Google Sheet and a new Apps Script project.
-2. Copy the files in `apps-script/` into the project.
-3. In **Project Settings to Script Properties**, add:
+### 2. Set up the data pipeline and dashboard
+
+1. Import the crawled data into a Google Sheet, in a tab named `Reviews_Raw`.
+2. Create a bound Google Apps Script project on that Sheet, and add your own `Code.gs` and `Index.html`.
+3. In **Project Settings > Script Properties**, add:
 
 | Property | Value |
 |---|---|
-| `SPREADSHEET_ID` | ID of your Google Sheet |
 | `GEMINI_API_KEY` | Your Gemini API key (never commit it) |
 | `GEMINI_MODEL` | e.g. `gemini-3.5-flash-lite` |
 
-4. Run `setup()` once, then **Deploy to Web app**.
+4. Run `analyzeReviews()` once, or multiple times, it is safe to re run, to label all reviews.
+5. Deploy the project as a **Web app** to access the dashboard.
 
-## 9. Project structure
+## Project Structure
 
 ```
 bank-app-review-insights/
-├── crawler/        # Python crawler for Google Play reviews
-├── apps-script/    # Code.gs, Index.html, appsscript.json
+├── crawler/
+│   ├── crawl_reviews.py
+│   └── requirements.txt
 ├── data/
-│   ├── raw/        # full crawled data (not pushed to GitHub)
-│   └── sample/     # small anonymized sample
-└── docs/images/    # screenshots, GIF, diagrams
+│   ├── raw/                 (excluded from version control)
+│   └── sample/
+│       └── sample_reviews.csv
+├── docs/
+│   └── images/
+│       └── dashboard-overview.png
+├── .gitignore
+└── README.md
 ```
 
-## 10. Limitations
+The AI classification logic and dashboard interface (`Code.gs` and `Index.html`) run inside a Google Apps Script project bound to the Google Sheet. This keeps the Gemini API key secured in Script Properties rather than exposed in a public repository.
 
-* AI labels are suggestions and may be wrong. A sample is checked by hand.
-* Google Play reviews do not represent all users.
-* This is a student project for learning purposes.
+## Why This Project
 
-## 11. Author
+This project was built for a university assignment titled "Real Project Apply AI", with the goal of applying a real AI API to a real world dataset rather than a simplified classroom exercise. The scope was deliberately chosen to reflect the kind of work expected in a Business Analyst role: sourcing real data, using AI to process it at scale, and translating the results into a decision ready dashboard that supports product and customer experience decisions.
+
+## Limitations
+
+* AI generated labels are a strong first pass, not a guarantee of accuracy. A sample was manually spot checked against the review content.
+* Google Play reviews represent users who chose to leave feedback, not the entire user base.
+* This is a student project built for learning purposes, not an official product audit of any bank listed above.
+
+## Author
 
 **Ngoc**, Business Analytics student, Eastern International University (EIU)
-<!-- TODO: add LinkedIn / email -->
 
 Built for the course assignment *Real Project: Apply AI*.
 
