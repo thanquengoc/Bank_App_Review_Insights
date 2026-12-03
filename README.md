@@ -58,7 +58,12 @@ flowchart LR
 
 ## 5. Data
 
-<!-- TODO: fill in after crawling -->
+## Dataset
+
+- 2,000 reviews crawled from Google Play Store
+- 400 reviews each from 5 Vietnamese banking apps: MBBank, VCB Digibank, Techcombank Mobile, TPBank Mobile, VPBank NEO
+- Crawled: December 2026
+- Every review labeled by Google Gemini for issue category, sentiment, and a short summary
 
 | Item | Value |
 |---|---|
@@ -71,15 +76,19 @@ flowchart LR
 
 ## 6. Key insights
 
-<!-- TODO: add 3 to 5 findings with charts, e.g. "After version X, OTP complaints rose by Y%" -->
+## Key Insights
 
-_Coming soon._
+1. **Rating gap across the same industry**: MBBank has the highest average rating (3.67/5), while TPBank Mobile has the lowest (2.22/5), a 1.45 point gap among apps serving the same market.
+2. **Performance is an industry wide pain point**: "Performance (freezing, lag, crash)" is a top 2 complaint for 4 out of 5 banking apps, not isolated to any single one.
+3. **VCB Digibank's standout issue**: Login/authentication problems and transaction errors are reported noticeably more by VCB Digibank users than by users of the other 4 apps, despite VCB being a major bank.
 
 ## 7. Demo
 
-<!-- TODO: add a GIF or screenshots in docs/images/ -->
+## Dashboard
 
-_Coming soon._
+![Dashboard overview](docs/images/dashboard-overview.png)
+
+Live demo: https://script.google.com/macros/s/AKfycbwVt9_1ggLCDGqgR25OOZwYRSiIo9PmLL8x4cjTQTjb_aav829Ajfflc4w9zSWBmbs/exec
 
 ## 8. How to run
 
